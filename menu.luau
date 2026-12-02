@@ -295,21 +295,23 @@ function onOpen()
         onClick = function() send("test-upload") end,
     }))
 
-    table.insert(rightItems, ui.button({
-        text = "Settings...",
-        glyph = "settings",
-        variant = "ghost",
-        onClick = openSettings,
-    }))
-
     panel.render(ui.column({
         padding = 8,
         gap = 2,
     }, {
-        ui.label({
-            text = "Grabit",
-            fontWeight = "bold",
-            fontSize = 14,
+        ui.row({ gap = 8, align = "center" }, {
+            ui.label({
+                text = "Grabit",
+                fontWeight = "bold",
+                fontSize = 14,
+            }),
+            ui.spacer({ flexGrow = 1 }),
+            ui.button({
+                text = "Settings...",
+                glyph = "settings",
+                variant = "ghost",
+                onClick = openSettings,
+            }),
         }),
         ui.spacer({ height = 6 }),
         ui.scroll({
