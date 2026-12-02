@@ -75,17 +75,41 @@ function onOpen()
         return
     end
 
-    local items = {}
-
     if not available then
-        table.insert(items, ui.label({
-            text = "grabit is not installed.",
-            fontSize = 12,
-            color = "on_surface_variant",
+        panel.render(ui.column({
+            padding = 16,
+            gap = 10,
+        }, {
+            ui.label({
+                text = "grabit is not installed. Install it from https://heliopolis.live/creations/grabit",
+                fontSize = 12,
+                color = "on_surface_variant",
+            }),
+            ui.button({
+                text = "Open download page",
+                glyph = "download",
+                variant = "outline",
+                onClick = function()
+                    panel.close()
+                    noctalia.runAsync({ "xdg-open", "https://heliopolis.live/creations/grabit" })
+                end,
+            }),
+            ui.button({
+                text = "Open config folder",
+                glyph = "folder-open",
+                variant = "outline",
+                onClick = function()
+                    panel.close()
+                    noctalia.runAsync({ "xdg-open", configDir() })
+                end,
+            }),
         }))
+        return
     end
 
-    if available and capEnabled("settings") then
+    local items = {}
+
+    if capEnabled("settings") then
         table.insert(items, ui.button({
             text = "Open grabit settings",
             glyph = "settings",
