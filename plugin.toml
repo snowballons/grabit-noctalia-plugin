@@ -10,7 +10,7 @@ version = "2.0.0"
 author = "snowballons"
 license = "MIT"
 dependencies = ["grabit", "sleep", "xdg-open"]
-tags = ["bar", "panel", "shortcut", "service", "recording", "utility", "network", "language", "history", "upload", "tray"]
+tags = ["bar", "panel", "shortcut", "service", "recording", "utility", "network", "language"]
 icon = "screenshot"
 description = "Launch grabit for screenshots, screen recording, OCR, and uploads."
 
