@@ -78,12 +78,47 @@ else
     fail "panel-toggle settings failed"
 fi
 
-# Test grabit binary exists
+# Test grabit binary exists and version is parseable
 if command -v grabit >/dev/null; then
     pass "grabit binary found at $(which grabit)"
 else
     fail "grabit binary not found"
 fi
+
+log "Testing grabit version..."
+if grabit -V 2>&1 | grep -qE '^grabit [0-9]+\.[0-9]+\.[0-9]+'; then
+    pass "grabit version parseable"
+else
+    fail "grabit version not parseable"
+fi
+
+# Test grabit history CLI sanity (read-only)
+log "Testing grabit history list..."
+if grabit history list >/dev/null 2>&1; then
+    pass "grabit history list works"
+else
+    fail "grabit history list failed"
+fi
+
+# Test 0.9.0 IPC dispatches
+# Note: settings-native, history, and upload-file open real grabit GUI windows
+# that remain open until closed manually.
+for ev in settings-native history upload-file; do
+    log "Testing service:$ev..."
+    if noctalia msg plugin "$PLUGIN:service" all "$ev" 2>&1 | grep -q "ok: dispatched"; then
+        pass "service:$ev dispatched"
+    else
+        fail "service:$ev failed"
+    fi
+done
+
+log "Testing service:tray..."
+if noctalia msg plugin "$PLUGIN:service" all tray 2>&1 | grep -q "ok: dispatched"; then
+    pass "service:tray dispatched"
+else
+    fail "service:tray failed"
+fi
+noctalia msg plugin "$PLUGIN:service" all tray >/dev/null 2>&1 || true
 
 # Summary
 echo ""
