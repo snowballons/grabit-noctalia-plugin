@@ -299,28 +299,23 @@ function onOpen()
         padding = 8,
         gap = 2,
     }, {
-        ui.row({ gap = 8, align = "center" }, {
+        ui.row({ gap = 8, align = "center", justify = "space_between" }, {
             ui.label({
                 text = "Grabit",
                 fontWeight = "bold",
                 fontSize = 14,
             }),
-            ui.spacer({ flexGrow = 1 }),
             ui.button({
-                text = "Settings...",
                 glyph = "settings",
                 variant = "ghost",
+                tooltip = "Settings",
                 onClick = openSettings,
             }),
         }),
         ui.spacer({ height = 6 }),
-        ui.scroll({
-            height = 580,
-        }, {
-            ui.row({ gap = 8, align = "start" }, {
-                ui.column({ flexGrow = 1, gap = 2 }, leftItems),
-                ui.column({ flexGrow = 1, gap = 2 }, rightItems),
-            }),
+        ui.row({ gap = 8, align = "start" }, {
+            ui.column({ flexGrow = 1, gap = 2 }, leftItems),
+            ui.column({ flexGrow = 1, gap = 2 }, rightItems),
         }),
     }))
 end

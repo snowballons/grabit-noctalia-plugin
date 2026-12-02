@@ -8,6 +8,7 @@ local function status()
 end
 
 local function openNative(page)
+    panel.close()
     local args = { "grabit", "settings" }
     if type(page) == "string" and page ~= "" then
         table.insert(args, page)
@@ -16,6 +17,7 @@ local function openNative(page)
 end
 
 local function send(action, payload)
+    panel.close()
     local p = { action = action }
     if type(payload) == "table" then
         for k, v in pairs(payload) do p[k] = v end
@@ -46,24 +48,22 @@ function onOpen()
     local available = st.available == true
 
     if available and caps ~= nil and caps.settings == false then
-        panel.render(ui.scroll({
+        panel.render(ui.column({
             padding = 16,
             gap = 10,
             width = 460,
-            height = 600,
         }, {
-            ui.label({ text = "Grabit Settings", fontWeight = "bold", fontSize = 16 }),
             ui.label({
                 text = `grabit {version} detected. grabit 0.9.0 or newer is required for the native settings window, history, and upload page.`,
                 fontSize = 12,
                 color = "on_surface_variant",
             }),
-            ui.separator({}),
             ui.button({
                 text = "Open config folder",
                 glyph = "folder-open",
                 variant = "outline",
                 onClick = function()
+                    panel.close()
                     noctalia.runAsync({ "xdg-open", configDir() })
                 end,
             }),
@@ -76,19 +76,17 @@ function onOpen()
         return
     end
 
-    local items = {
-        ui.label({ text = "Grabit Settings", fontWeight = "bold", fontSize = 16 }),
-        ui.label({
-            text = available
-                and (`grabit {version} — settings are managed by grabit.`)
-                or "grabit is not installed.",
+    local items = {}
+
+    if not available then
+        table.insert(items, ui.label({
+            text = "grabit is not installed.",
             fontSize = 12,
             color = "on_surface_variant",
-        }),
-        ui.separator({}),
-    }
+        }))
+    end
 
-    if capEnabled("settings") then
+    if available and capEnabled("settings") then
         table.insert(items, ui.button({
             text = "Open grabit settings",
             glyph = "settings",
@@ -155,12 +153,14 @@ function onOpen()
 
     local toolsRow2 = {
         ui.button({ text = "Open config folder", glyph = "folder-open", variant = "outline", onClick = function()
+            panel.close()
             noctalia.runAsync({ "xdg-open", configDir() })
         end }),
     }
     local logPath = logFile()
     if logPath then
         table.insert(toolsRow2, ui.button({ text = "Open log", glyph = "edit", variant = "outline", onClick = function()
+            panel.close()
             noctalia.runAsync({ "xdg-open", logPath })
         end }))
     end
@@ -173,10 +173,9 @@ function onOpen()
         color = "on_surface_variant",
     }))
 
-    panel.render(ui.scroll({
+    panel.render(ui.column({
         padding = 16,
         gap = 10,
         width = 460,
-        height = 600,
     }, items))
 end
