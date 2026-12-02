@@ -298,6 +298,7 @@ function onOpen()
     panel.render(ui.column({
         padding = 8,
         gap = 2,
+        flexGrow = 1,
     }, {
         ui.row({ gap = 8, align = "center", justify = "space_between" }, {
             ui.label({
@@ -313,9 +314,11 @@ function onOpen()
             }),
         }),
         ui.spacer({ height = 6 }),
-        ui.row({ gap = 8, align = "start" }, {
-            ui.column({ flexGrow = 1, gap = 2 }, leftItems),
-            ui.column({ flexGrow = 1, gap = 2 }, rightItems),
+        ui.scroll({ flexGrow = 1, gap = 2, align = "stretch" }, {
+            ui.row({ gap = 8, align = "start" }, {
+                ui.column({ flexGrow = 1, gap = 2 }, leftItems),
+                ui.column({ flexGrow = 1, gap = 2 }, rightItems),
+            }),
         }),
     }))
 end

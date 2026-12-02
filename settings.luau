@@ -175,5 +175,8 @@ function onOpen()
     panel.render(ui.column({
         padding = 16,
         gap = 10,
-    }, items))
+        flexGrow = 1,
+    }, {
+        ui.scroll({ flexGrow = 1, gap = 10, align = "stretch" }, items),
+    }))
 end

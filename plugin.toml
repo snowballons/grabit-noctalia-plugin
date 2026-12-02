@@ -55,11 +55,11 @@ id = "menu"
 entry = "menu.luau"
 width = 460
 height = "content"
-max_height = 720
+max_height = 690
 
 [[panel]]
 id = "settings"
 entry = "settings.luau"
 width = 460
 height = "content"
-max_height = 720
+max_height = 650
