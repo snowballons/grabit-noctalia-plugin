@@ -51,7 +51,6 @@ function onOpen()
         panel.render(ui.column({
             padding = 16,
             gap = 10,
-            width = 460,
         }, {
             ui.label({
                 text = `grabit {version} detected. grabit 0.9.0 or newer is required for the native settings window, history, and upload page.`,
@@ -176,6 +175,5 @@ function onOpen()
     panel.render(ui.column({
         padding = 16,
         gap = 10,
-        width = 460,
     }, items))
 end
