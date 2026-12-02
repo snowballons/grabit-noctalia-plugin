@@ -2,6 +2,8 @@
 
 Launch grabit for region screenshots, screen recording, OCR, history, pins, and uploads from a bar widget, a mode menu, and a control-center shortcut.
 
+grabit is a screenshot, screen-recording, OCR, and upload tool for Wayland compositors with `wlr-screencopy` or `ext-image-copy` support (Sway, Hyprland, niri, and others), plus KDE via `kwin-screenshot`. This plugin is a launcher and status mirror for it, not a replacement.
+
 ## Plugin
 
 | Field | Value |
@@ -11,7 +13,7 @@ Launch grabit for region screenshots, screen recording, OCR, history, pins, and 
 
 ## Requirements
 
-Install `grabit` (`>= 0.9.0` recommended), `sleep`, and `xdg-open` on `PATH`.
+Install `grabit` (`>= 0.9.0` recommended) from [heliopolis.live/creations/grabit](https://heliopolis.live/creations/grabit), plus `sleep` and `xdg-open`, on `PATH`.
 
 - `grabit` does every capture, recording, OCR, translation, pin, history, and upload. Core capture/recording works on `0.8.0`, while native settings, history, and the upload page require `0.9.0+` (older versions trigger a one-time update notification).
 - `sleep` provides the short delay before a capture so a closing panel is not captured.
