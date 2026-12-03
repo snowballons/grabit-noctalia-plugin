@@ -2,6 +2,12 @@
 
 All notable changes to the Grabit Launcher plugin.
 
+## [2.0.1] - 2026-12-04
+
+### Fixed
+
+- Menu panel: the gap between the header and the options no longer stretches, so the options start directly under the header and the scroll only appears when the content exceeds `max_height`.
+
 ## [2.0.0] - 2026-12-02
 
 Requires Noctalia plugin API 47. grabit 0.9.0 or newer is recommended; core capture and recording still work on 0.8.0.
